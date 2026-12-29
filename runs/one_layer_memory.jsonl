@@ -1,0 +1,8 @@
+{"kind": "backprop", "batch": 128, "state_GB": 0.649, "peak_GB": 4.658, "working_memory_GB": 4.01, "ms_per_step": 486}
+{"kind": "hop", "batch": 128, "state_GB": 0.649, "peak_GB": 4.658, "working_memory_GB": 4.01, "ms_per_step": 509}
+{"kind": "strict", "batch": 128, "state_GB": 0.649, "peak_GB": 4.19, "working_memory_GB": 3.541, "ms_per_step": 386}
+{"kind": "layer", "batch": 128, "state_GB": 0.602, "peak_GB": 2.074, "working_memory_GB": 1.472, "ms_per_step": 409}
+{"kind": "layer", "batch": 128, "state_GB": 0.602, "peak_GB": 2.074, "working_memory_GB": 1.472, "ms_per_step": 412}
+{"kind": "strict", "batch": 128, "state_GB": 0.649, "peak_GB": 4.19, "working_memory_GB": 3.541, "ms_per_step": 398}
+{"kind": "hop", "batch": 128, "state_GB": 0.649, "peak_GB": 4.658, "working_memory_GB": 4.01, "ms_per_step": 545}
+{"kind": "backprop", "batch": 128, "state_GB": 0.649, "peak_GB": 4.658, "working_memory_GB": 4.01, "ms_per_step": 515}

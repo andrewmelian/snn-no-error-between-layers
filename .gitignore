@@ -1,0 +1,8 @@
+data/
+runs/*/ckpt*.npz
+runs/again_*/
+runs/test_answers/
+results/test_log_probabilities.npz
+__pycache__/
+.venv/
+.DS_Store

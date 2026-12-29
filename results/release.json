@@ -1,0 +1,7 @@
+{
+ "G.npz": "7ff059eaf7d4cac4afb78b14bfeac2fe03bc24e3942edd01e500ccbe748163e6",
+ "G_bp.npz": "05eb8c7534b248ac18dc2ba4219ecc0cc9700713b6c15d90d44d8355be4b05cc",
+ "G_own.npz": "4692b925ff923a29dc3a9d6a499bed73e43f19695122c8a7bb11cf394cb23f39",
+ "G_small.npz": "4731180a15af814baba41c7c25db764aaea3c9758fd7cc0f860206801f2df5ae",
+ "test_log_probabilities.npz": "953996e6f3fe892701af919f59123d2cd95a58ebdc5be4bba48fb6246956ea71"
+}
