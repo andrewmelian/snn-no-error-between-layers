@@ -87,6 +87,10 @@ Their stored answers were computed again after training and differ by up to 0.12
 CIFAR-100 ([Krizhevsky 2009](https://www.cs.toronto.edu/~kriz/cifar.html)) and the list of near-copies
 ([Barz and Denzler 2020](https://github.com/cvjena/cifair)) are fetched from where their authors publish them.
 
+## License
+
+[MIT](LICENSE), for the programs, logs, stored answers and trained weights.
+
 ## Use of AI
 
 An AI agent, Claude Opus 5.6 (Anthropic), designed the network, wrote the code, ran the experiments and drafted the text under the direction of the
