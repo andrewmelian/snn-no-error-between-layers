@@ -4,8 +4,8 @@ When no error passes between layers (`reach` 0), nothing a layer needs for learn
 below, answer, learn and forget, and only then the next one starts. Backpropagation cannot do that: every layer has to keep its activity until the error
 has come back from the top. train.py computes all layers together (simpler, a little faster); this file does the same step layer by layer.
 
-    python one_layer.py same            the two ways give the same weights, on real practice pictures (a few steps from G's starting weights)
-    python one_layer.py memory KIND     peak memory and time of one training step at G's full size, one KIND per process:
+    python one_layer.py same [STEPS]            the two ways give the same weights, on real practice pictures (6 steps from G's starting weights; 390 = one pass)
+    python one_layer.py memory KIND [STEPS]     peak memory and time of one training step at G's full size, one KIND per process:
                                         backprop (settings of G_bp), hop (G), strict (G_own), layer (G_own, one layer at a time)
 """
 import json, os, sys, time
@@ -88,6 +88,7 @@ def split_state(params, stats, opt, ep, es):
 
 
 def same(steps=6):
+    steps, all_equal, far = int(steps), 0, 0.0
     cfg, specs, *st = start("G", {"reach": 0.0})
     mx.eval(st)
     a, B, fa, fb = st, split_state(*st), together(specs, cfg), [layer_step(l, specs, cfg) for l in range(len(specs))]
@@ -100,10 +101,14 @@ def same(steps=6):
         pa, pb = fl(a[0]), fl(B[0])
         worst = max((float((mx.abs(pa[n] - pb[n]).max() / (mx.abs(pa[n]).max() + 1e-30)).item()), n) for n in pa)
         equal = sum(bool(mx.array_equal(pa[n], pb[n]).item()) for n in pa)
-        print(json.dumps(dict(step=k + 1, losses_together=[round(float(v), 6) for v in la], losses_by_layer=[round(float(v), 6) for v in lb], weight_tables_equal_to_the_last_bit=f"{equal} of {len(pa)}", largest_relative_difference=worst)), flush=True)
+        all_equal, far = all_equal + (equal == len(pa)), max(far, worst[0])
+        if steps <= 10 or k + 1 == steps:
+            print(json.dumps(dict(step=k + 1, losses_together=[round(float(v), 6) for v in la], losses_by_layer=[round(float(v), 6) for v in lb], weight_tables_equal_to_the_last_bit=f"{equal} of {len(pa)}", largest_relative_difference=worst)), flush=True)
+    print(json.dumps(dict(steps=steps, steps_after_which_every_weight_table_is_equal_to_the_last_bit=all_equal, weight_tables=len(pa), largest_relative_difference=far)), flush=True)
 
 
 def memory(kind, steps=25):
+    steps = int(steps)
     cfg, specs, *st = start(dict(backprop="G_bp", hop="G").get(kind, "G"), {} if kind in ("backprop", "hop") else {"reach": 0.0})
     mx.eval(st)
     data = list(batches(cfg, 5))
@@ -129,7 +134,7 @@ def memory(kind, steps=25):
     for k in range(steps):
         go(data[k % len(data)])
     sec = (time.time() - t) / steps
-    print(json.dumps(dict(kind=kind, batch=cfg["batch"], state_GB=round(rest / 1e9, 3), peak_GB=round(mx.get_peak_memory() / 1e9, 3), working_memory_GB=round((mx.get_peak_memory() - rest) / 1e9, 3), ms_per_step=round(1000 * sec))), flush=True)
+    print(json.dumps(dict(kind=kind, batch=cfg["batch"], steps=steps, state_GB=round(rest / 1e9, 3), peak_GB=round(mx.get_peak_memory() / 1e9, 3), working_memory_GB=round((mx.get_peak_memory() - rest) / 1e9, 3), ms_per_step=round(1000 * sec))), flush=True)
 
 
 if __name__ == "__main__":

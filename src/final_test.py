@@ -103,25 +103,28 @@ def run_steps(c, x, k=None):
     return np.concatenate(outs, 1)
 
 
-def cost(c, rates):
-    """Deployed weights, multiply-accumulates of the first (image) layer and synaptic operations of everything after it."""
-    cfg, L, T, rates = c["cfg"], len(c["specs"]), c["cfg"]["T"], [float(r) for r in rates]
-    conv, size, cin = 0.0, 32, 3
-    mac = 0.0
+def additions(c, rates):
+    """Synaptic additions per image, [(filters, readout) of every layer]: each spike counts once for every synapse it drives (3x3 filters; edges not
+    subtracted), a spike that is averaged with its neighbours on the way into a readout too. The first layer reads the image and has none.
+    rates: spikes per neuron and time step of the main layers, then of the layers in the readouts, module by module."""
+    cfg, L, out, size = c["cfg"], len(c["specs"]), [], 32
+    T, side = cfg["T"], iter([float(r) for r in rates[L:]])
     for l, sp in enumerate(c["specs"]):
-        m = size * size * 9 * cin * sp["c"]
-        if l == 0:
-            mac = m  # the image is static, so its current is computed once
-        else:
-            conv += T * rates[l - 1] * m
-        g, ci, r = sp["grid"], sp["c"], rates[l]
-        for i, (_, gin, _) in enumerate(sp.get("side", [])):  # pooled spikes: each input spike still drives one 3x3 fan-out
-            up = (sp["size"] // gin) ** 2 if i == 0 else 1
-            conv += T * r * gin * gin * up * 9 * ci * sp["ac"]
-            ci, r = sp["ac"], rates[L + l]
-        size, cin = sp["size"], sp["c"]
-    return dict(params_M=round(sum(v.size for _, v in tree_flatten(c["params"])) / 1e6, 1), image_MACs_G=round(mac / 1e9, 4),
-                synaptic_ops_G=round(conv / 1e9, 2), rate_main=[round(float(a), 3) for a in rates[:L]], rate_side=[round(float(a), 3) for a in rates[L:]])
+        main = T * float(rates[l - 1]) * size * size * 9 * sp["cin"] * sp["c"] if l else 0.0
+        spikes, readout = T * float(rates[l]) * sp["size"] ** 2 * sp["c"], 0.0
+        for _, grid, _ in sp.get("side", []):
+            readout += spikes * 9 * sp["ac"]
+            spikes = T * next(side) * grid * grid * sp["ac"]
+        out.append((main, readout + spikes * M.n_out(cfg) if sp.get("side") else 0.0))
+        size = sp["size"]
+    return out
+
+
+def cost(c, rates):
+    """Deployed weights, multiply-accumulates of the first (image) layer and synaptic additions of everything after it."""
+    L, first = len(c["specs"]), c["specs"][0]
+    return dict(params_M=round(sum(v.size for _, v in tree_flatten(c["params"])) / 1e6, 1), image_MACs_G=round(32 * 32 * 9 * 3 * first["c"] / 1e9, 4),
+                synaptic_ops_G=round(sum(map(sum, additions(c, rates))) / 1e9, 2), rate_main=[round(float(a), 3) for a in rates[:L]], rate_side=[round(float(a), 3) for a in rates[L:]])
 
 
 def main():

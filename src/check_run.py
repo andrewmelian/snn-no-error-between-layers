@@ -1,10 +1,10 @@
 """The locality test on a real trained network: python check_run.py run_name
 
-Takes the run's own weights and real training images, computes every module's weight update with the same kernels training
-uses, then wrecks all modules above a cut and computes the updates again. If any signal came down from above, the updates of
-the modules below the cut would change. They have to stay bit-identical for every cut. For a run trained with `reach` the main
+Takes the run's own weights and real training images, computes the gradients of every module with the same kernels training
+uses (before the optimiser), then wrecks all modules above a cut and computes them again. If any signal came down from above, the
+gradients of the modules below the cut would change. They have to stay bit-identical for every cut. For a run trained with `reach` the main
 layers up to `hops` modules below the cut may change (they hear their neighbours), but never across the border of a block (`cuts`);
-their readouts and all modules further down may not."""
+their readouts and all modules further down may not. The output names, for every cut, the layers below it whose filters did change."""
 import json, os, sys
 
 import mlx.core as mx
@@ -39,6 +39,7 @@ again = updates(params)
 same = lambda a, b: all(np.array_equal(a[k], b[k]) for k in a)
 assert all(same(a, b) for a, b in zip(g, again)), "the computation itself is not repeatable"
 hops = cfg["hops"] if cfg["reach"] else 0
+changed = {}  # layers below the cut (counted from 1) whose filters got another gradient
 for cut in range(1, len(specs)):
     b = updates(params[:cut] + [tree_map(lambda a: a * -37.0 + 5.0, p) for p in params[cut:]])
     low = cut if cut in cfg["cuts"] else max(0, cut - hops, *[c for c in cfg["cuts"] if c < cut])  # the first module whose main layer may feel a wrecked one
@@ -47,7 +48,8 @@ for cut in range(1, len(specs)):
     for m in range(low, cut):
         assert own(g[m]) and same(own(g[m]), own(b[m])), f"the readout of module {m} feels a later module"
     assert not any(same(u, v) for u, v in zip(g[cut:], b[cut:])), "wrecking the later modules had no effect on themselves"
+    changed[cut] = [m + 1 for m in range(cut) if not same(g[m], b[m])]
 size = [float(np.abs(m["w"]).max()) for m in g]
 assert min(size) > 0
-print(json.dumps(dict(run=name, epoch=int(z["epoch"].item()), modules=len(specs), images=len(i), errors_travel_at_most_this_many_modules_down=min(hops, len(specs) - 1), blocks_they_never_leave=[int(c) + 1 for c in cfg["cuts"]] or None, updates_outside_that_range_unchanged=True,
+print(json.dumps(dict(run=name, epoch=int(z["epoch"].item()), modules=len(specs), images=len(i), errors_travel_at_most_this_many_modules_down=min(hops, len(specs) - 1), blocks_they_never_leave=[int(c) + 1 for c in cfg["cuts"]] or None, updates_outside_that_range_unchanged=True, filters_that_changed_below_each_cut=changed,
                       largest_update_signal_in_each_main_layer=[float(f"{s:.2g}") for s in size])))

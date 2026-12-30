@@ -1,0 +1,4 @@
+{"run": "G_small", "images": 10000, "same_answer": 9995, "first_differences": 460, "same_potential_so_the_tie_rule_decides": 130, "largest_difference_of_the_potentials": 6.67572021484375e-06}
+{"run": "G_own", "images": 10000, "same_answer": 9999, "first_differences": 539, "same_potential_so_the_tie_rule_decides": 76, "largest_difference_of_the_potentials": 5.0067901611328125e-06}
+{"run": "G", "images": 10000, "same_answer": 9999, "first_differences": 536, "same_potential_so_the_tie_rule_decides": 88, "largest_difference_of_the_potentials": 6.318092346191406e-06}
+{"run": "G_bp", "images": 10000, "same_answer": 9999, "first_differences": 622, "same_potential_so_the_tie_rule_decides": 142, "largest_difference_of_the_potentials": 6.67572021484375e-06}

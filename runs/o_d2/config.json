@@ -1,0 +1,84 @@
+{
+ "name": "o_d2",
+ "seed": 0,
+ "arch": [
+  {
+   "c": 64,
+   "pool": false
+  },
+  {
+   "c": 64,
+   "pool": false
+  },
+  {
+   "c": 128,
+   "pool": true
+  },
+  {
+   "c": 128,
+   "pool": false
+  },
+  {
+   "c": 256,
+   "pool": true
+  },
+  {
+   "c": 256,
+   "pool": false
+  },
+  {
+   "c": 256,
+   "pool": true
+  },
+  {
+   "c": 256,
+   "pool": false
+  }
+ ],
+ "res": true,
+ "T": 1,
+ "lam": 0.5,
+ "th": 1.0,
+ "sgw": 1.0,
+ "epochs": 20,
+ "batch": 128,
+ "opt": "adamw",
+ "lr": 0.003,
+ "wd": 0.01,
+ "warm": 2,
+ "final_lr": 0.01,
+ "head_grid": 4,
+ "aux": "spike",
+ "aux_grid": 8,
+ "aux_c": 256,
+ "aux_pool": 2,
+ "aux_depth": 1,
+ "side_depth": 2,
+ "aux_rate": false,
+ "l_aux": 1.0,
+ "l_boost": 0.0,
+ "boost_t": 1.0,
+ "l_kd": 0.0,
+ "kd_tau": 1.0,
+ "kd_ramp": 0.5,
+ "readout": "causal",
+ "proj": 0,
+ "l_pred": 0.0,
+ "l_con": 0.0,
+ "l_sim": 0.0,
+ "tau": 0.1,
+ "ls": 0.1,
+ "mix": 0.0,
+ "mix_off": 0.0,
+ "aug": "basic",
+ "cutout": 0,
+ "ema": 0.998,
+ "split": "train45",
+ "eval_every": 1,
+ "workers": 2,
+ "stagger": 0.0,
+ "max_hours": 0,
+ "ckpt_every": 5,
+ "init_from": "",
+ "width": 0.5
+}

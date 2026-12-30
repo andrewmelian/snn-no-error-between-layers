@@ -564,7 +564,7 @@ def train_grads(params, specs, cfg, spike, x, tgt, Y):
 
 def predict(params, stats, specs, cfg, spike, x):
     """Returns time-averaged logits [K, N, 100] of every readout (the linear ones first, then the spiking side
-    readouts, whichever exist) and firing rates: main layers first, then side layers."""
+    readouts, whichever exist) and firing rates: main layers first, then every side layer, module by module."""
     lin, side, r1, r2, S, Mo, Be, base = [], [], [], [], [], [], [], cfg
     for p, sp, st in zip(params, specs, stats):
         j, cfg = sp["src"], lcfg(base, sp)
@@ -578,7 +578,7 @@ def predict(params, stats, specs, cfg, spike, x):
         if cfg.get("aux") == "spike":
             zb, sb, _, below = branch_spikes(p, z, sp, cfg, spike, st, below, m)
             side.append(side_vote(group_heads(p, flat_norm(zb, st["ahmu"], st["ahvar"])[0], sp["a2"]).mean(1)))
-            r2.append(mx.stack([a.astype(mx.float32).mean() for a in sb]).mean())
+            r2 += [a.astype(mx.float32).mean() for a in sb]
         for a, b in zip((S, Mo, Be), (s, m, below)):
             a.append(b)
     return mx.stack(lin + side), mx.stack(r1 + r2)

@@ -1,8 +1,28 @@
-{"kind": "backprop", "batch": 128, "state_GB": 0.649, "peak_GB": 4.658, "working_memory_GB": 4.01, "ms_per_step": 486}
-{"kind": "hop", "batch": 128, "state_GB": 0.649, "peak_GB": 4.658, "working_memory_GB": 4.01, "ms_per_step": 509}
-{"kind": "strict", "batch": 128, "state_GB": 0.649, "peak_GB": 4.19, "working_memory_GB": 3.541, "ms_per_step": 386}
-{"kind": "layer", "batch": 128, "state_GB": 0.602, "peak_GB": 2.074, "working_memory_GB": 1.472, "ms_per_step": 409}
-{"kind": "layer", "batch": 128, "state_GB": 0.602, "peak_GB": 2.074, "working_memory_GB": 1.472, "ms_per_step": 412}
-{"kind": "strict", "batch": 128, "state_GB": 0.649, "peak_GB": 4.19, "working_memory_GB": 3.541, "ms_per_step": 398}
-{"kind": "hop", "batch": 128, "state_GB": 0.649, "peak_GB": 4.658, "working_memory_GB": 4.01, "ms_per_step": 545}
-{"kind": "backprop", "batch": 128, "state_GB": 0.649, "peak_GB": 4.658, "working_memory_GB": 4.01, "ms_per_step": 515}
+{"measured": "2026-12-29 04:42", "kind": "backprop", "batch": 128, "state_GB": 0.649, "peak_GB": 4.658, "working_memory_GB": 4.01, "ms_per_step": 486}
+{"measured": "2026-12-29 04:42", "kind": "hop", "batch": 128, "state_GB": 0.649, "peak_GB": 4.658, "working_memory_GB": 4.01, "ms_per_step": 509}
+{"measured": "2026-12-29 04:42", "kind": "strict", "batch": 128, "state_GB": 0.649, "peak_GB": 4.19, "working_memory_GB": 3.541, "ms_per_step": 386}
+{"measured": "2026-12-29 04:42", "kind": "layer", "batch": 128, "state_GB": 0.602, "peak_GB": 2.074, "working_memory_GB": 1.472, "ms_per_step": 409}
+{"measured": "2026-12-29 04:42", "kind": "layer", "batch": 128, "state_GB": 0.602, "peak_GB": 2.074, "working_memory_GB": 1.472, "ms_per_step": 412}
+{"measured": "2026-12-29 04:42", "kind": "strict", "batch": 128, "state_GB": 0.649, "peak_GB": 4.19, "working_memory_GB": 3.541, "ms_per_step": 398}
+{"measured": "2026-12-29 04:42", "kind": "hop", "batch": 128, "state_GB": 0.649, "peak_GB": 4.658, "working_memory_GB": 4.01, "ms_per_step": 545}
+{"measured": "2026-12-29 04:42", "kind": "backprop", "batch": 128, "state_GB": 0.649, "peak_GB": 4.658, "working_memory_GB": 4.01, "ms_per_step": 515}
+{"measured": "2026-12-29 11:00", "kind": "backprop", "batch": 128, "steps": 30, "state_GB": 0.649, "peak_GB": 4.658, "working_memory_GB": 4.01, "ms_per_step": 495}
+{"measured": "2026-12-29 11:00", "kind": "hop", "batch": 128, "steps": 30, "state_GB": 0.654, "peak_GB": 4.658, "working_memory_GB": 4.005, "ms_per_step": 520}
+{"measured": "2026-12-29 11:00", "kind": "strict", "batch": 128, "steps": 30, "state_GB": 0.648, "peak_GB": 4.19, "working_memory_GB": 3.542, "ms_per_step": 391}
+{"measured": "2026-12-29 11:00", "kind": "layer", "batch": 128, "steps": 30, "state_GB": 0.602, "peak_GB": 2.074, "working_memory_GB": 1.472, "ms_per_step": 419}
+{"measured": "2026-12-29 11:00", "kind": "layer", "batch": 128, "steps": 30, "state_GB": 0.602, "peak_GB": 2.074, "working_memory_GB": 1.472, "ms_per_step": 438}
+{"measured": "2026-12-29 11:00", "kind": "strict", "batch": 128, "steps": 30, "state_GB": 0.649, "peak_GB": 4.19, "working_memory_GB": 3.541, "ms_per_step": 423}
+{"measured": "2026-12-29 11:00", "kind": "hop", "batch": 128, "steps": 30, "state_GB": 0.654, "peak_GB": 4.658, "working_memory_GB": 4.005, "ms_per_step": 594}
+{"measured": "2026-12-29 11:00", "kind": "backprop", "batch": 128, "steps": 30, "state_GB": 0.648, "peak_GB": 4.658, "working_memory_GB": 4.01, "ms_per_step": 549}
+{"measured": "2026-12-29 16:30", "kind": "backprop", "batch": 128, "steps": 25, "state_GB": 0.794, "peak_GB": 4.658, "working_memory_GB": 3.864, "ms_per_step": 501}
+{"measured": "2026-12-29 16:30", "kind": "hop", "batch": 128, "steps": 25, "state_GB": 0.656, "peak_GB": 4.659, "working_memory_GB": 4.003, "ms_per_step": 524}
+{"measured": "2026-12-29 16:30", "kind": "strict", "batch": 128, "steps": 25, "state_GB": 0.649, "peak_GB": 4.19, "working_memory_GB": 3.541, "ms_per_step": 394}
+{"measured": "2026-12-29 16:30", "kind": "layer", "batch": 128, "steps": 25, "state_GB": 0.602, "peak_GB": 2.074, "working_memory_GB": 1.472, "ms_per_step": 410}
+{"measured": "2026-12-29 16:30", "kind": "layer", "batch": 128, "steps": 25, "state_GB": 0.602, "peak_GB": 2.074, "working_memory_GB": 1.472, "ms_per_step": 411}
+{"measured": "2026-12-29 16:30", "kind": "strict", "batch": 128, "steps": 25, "state_GB": 0.649, "peak_GB": 4.19, "working_memory_GB": 3.541, "ms_per_step": 392}
+{"measured": "2026-12-29 16:30", "kind": "hop", "batch": 128, "steps": 25, "state_GB": 0.656, "peak_GB": 4.658, "working_memory_GB": 4.003, "ms_per_step": 523}
+{"measured": "2026-12-29 16:30", "kind": "backprop", "batch": 128, "steps": 25, "state_GB": 0.648, "peak_GB": 4.659, "working_memory_GB": 4.011, "ms_per_step": 497}
+{"measured": "2026-12-29 16:30", "kind": "strict", "batch": 128, "steps": 25, "state_GB": 0.649, "peak_GB": 4.19, "working_memory_GB": 3.541, "ms_per_step": 391}
+{"measured": "2026-12-29 16:30", "kind": "backprop", "batch": 128, "steps": 25, "state_GB": 0.794, "peak_GB": 4.658, "working_memory_GB": 3.864, "ms_per_step": 501}
+{"measured": "2026-12-29 16:30", "kind": "layer", "batch": 128, "steps": 25, "state_GB": 0.602, "peak_GB": 2.074, "working_memory_GB": 1.472, "ms_per_step": 412}
+{"measured": "2026-12-29 16:30", "kind": "hop", "batch": 128, "steps": 25, "state_GB": 0.649, "peak_GB": 4.658, "working_memory_GB": 4.01, "ms_per_step": 528}

@@ -1,6 +1,6 @@
 """Fetch what this repository does not contain, from where it is published:
 
-    python get_data.py                 CIFAR-100 (169 MB) and the list of near-copies in its test set, into data/
+    python get_data.py                 CIFAR-100 (169 MB) and the lists of near-copies in its test set, into data/
     python get_data.py weights         the trained weights of the paper's networks (492 MB), into runs/*/ckpt.npz
     python get_data.py weights G_own   only those of one network
     python get_data.py answers         the log-probabilities of every readout for the 10,000 test images, into results/
@@ -12,8 +12,8 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CIFAR = "https://www.cs.toronto.edu/~kriz/cifar-100-python.tar.gz", "md5", "eb9058c3a382ffc7106e4002c42a8d85"
-COPIES = ("https://raw.githubusercontent.com/cvjena/cifair/master/meta/duplicates_cifar100.csv", "sha256",
-          "3891498a862f2d73df00cd5dc2ee9ae2b6dccf5238691d3c29d9abb12e1c63cb")  # Barz & Denzler 2020
+COPIES = {"duplicates_cifar100.csv": "3891498a862f2d73df00cd5dc2ee9ae2b6dccf5238691d3c29d9abb12e1c63cb",  # test images with a near-copy among the training images
+          "duplicates_cifar100_test.csv": "78c9d8d17eda11b468a137119ed51f09332393d65a6329035e2250888edb2760"}  # and among the test images; Barz & Denzler 2020
 RELEASE = os.environ.get("RELEASE", "https://github.com/andrewmelian/snn-no-error-between-layers/releases/download/v1.0/")
 
 
@@ -34,8 +34,9 @@ def put(path, raw):
 
 
 def near_copies():
-    if not os.path.exists(os.path.join(HERE, "data", "duplicates_cifar100.csv")):
-        put("data/duplicates_cifar100.csv", fetch(*COPIES))
+    for name, checksum in COPIES.items():
+        if not os.path.exists(os.path.join(HERE, "data", name)):
+            put("data/" + name, fetch("https://raw.githubusercontent.com/cvjena/cifair/master/meta/" + name, "sha256", checksum))
 
 
 def cifar():
